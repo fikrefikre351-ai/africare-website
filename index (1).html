@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfriCare | Clinic Reception Demo</title>
+<meta name="description" content="AfriCare clinic receptionist website demo in English and Amharic.">
+<style>
+:root{--green:#087b58;--deep:#07523e;--mint:#e8f5ef;--ink:#18352b;--muted:#64756e;--line:#dce8e2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#f6faf8}
+header{background:var(--green);color:white;padding:22px max(22px,calc((100% - 1080px)/2)) 56px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:800;font-size:1.35rem;display:flex;gap:10px;align-items:center}.brand-mark{background:#ffffff22;border-radius:12px;padding:8px}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:.95rem}.hero{max-width:1080px;margin:48px auto 0}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;max-width:680px;margin:0 0 16px}.hero p{color:#e3f4ed;max-width:590px;font-size:1.1rem;line-height:1.6}.pill{display:inline-block;border:1px solid #ffffff70;border-radius:999px;padding:6px 12px;font-size:.8rem;margin-bottom:16px}
+main{max-width:1080px;margin:-28px auto 0;padding:0 20px 48px}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 12px 35px #123a2410}.section-title{margin:0 0 8px;font-size:1.6rem}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.tile{background:#f5faf7;border:1px solid var(--line);border-radius:15px;padding:18px}.tile .ico{font-size:1.5rem}.tile h3{margin:10px 0 5px;font-size:1rem}.tile p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.chat{display:flex;flex-direction:column;gap:12px;min-height:280px}.messages{background:#f5faf7;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:160px;max-height:260px;overflow:auto}.msg{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:90%;line-height:1.45;font-size:.94rem}.bot{background:white;border:1px solid var(--line)}.user{background:#dff2e8;margin-left:auto}.controls{display:flex;gap:8px}.controls input,.field input,.field select{width:100%;padding:12px;border:1px solid #cbdcd3;border-radius:10px;font:inherit;background:white}.controls button,button{background:var(--green);color:white;border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:650;cursor:pointer}.secondary{background:white;color:var(--green);border:1px solid var(--green)}.quick{display:flex;flex-wrap:wrap;gap:8px}.quick button{font-size:.85rem;padding:9px 12px}.field{margin:12px 0}.field label{display:block;font-size:.88rem;font-weight:650;margin-bottom:6px}.notice{font-size:.82rem;color:var(--muted);line-height:1.5;background:#f7faf8;padding:12px;border-radius:10px}footer{text-align:center;color:var(--muted);padding:24px;font-size:.85rem}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}nav a{margin-left:8px;font-size:.85rem}.hero{margin-top:34px}}
+@media(max-width:480px){nav{align-items:flex-start;flex-direction:column}nav div:last-child{display:flex;gap:12px}nav a{margin:0}.grid{grid-template-columns:1fr 1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <div class="brand"><span class="brand-mark">✚</span> AfriCare</div>
+    <div><a href="#services">Services</a><a href="#assistant">AI assistant</a><a href="#about">About</a></div>
+  </nav>
+  <div class="hero">
+    <span class="pill">CLINIC RECEPTION WEBSITE · DEMO</span>
+    <h1>Healthcare communication, made smarter.</h1>
+    <p>A friendly digital receptionist concept for clinics, with English and Amharic support and simple appointment requests.</p>
+  </div>
+</header>
+<main>
+  <section class="panel" id="services">
+    <h2 class="section-title">Welcome to AfriCare Clinic</h2>
+    <p class="muted">How can we help you today? Explore the demo services below.</p>
+    <div class="grid">
+      <div class="tile"><div class="ico">🤖</div><h3>AI receptionist</h3><p>Get help with basic clinic information.</p></div>
+      <div class="tile"><div class="ico">📅</div><h3>Appointment requests</h3><p>Prepare a request for clinic staff.</p></div>
+      <div class="tile"><div class="ico">🕒</div><h3>Opening hours</h3><p>See sample clinic hours.</p></div>
+      <div class="tile"><div class="ico">🌐</div><h3>Two languages</h3><p>Switch between English and Amharic.</p></div>
+    </div>
+  </section>
+  <div class="columns">
+    <section class="panel" id="assistant">
+      <h2 class="section-title">Chat with AfriCare</h2>
+      <p class="muted">Ask about hours, location, or appointment requests.</p>
+      <div class="field"><label for="language">Language / ቋንቋ</label><select id="language"><option value="en">English</option><option value="am">አማርኛ</option></select></div>
+      <div class="messages" id="messages" aria-live="polite"><div class="msg bot">Hello! Welcome to AfriCare Clinic. How can I help you today?</div></div>
+      <div class="quick">
+        <button class="secondary" data-q="hours">Opening hours</button>
+        <button class="secondary" data-q="appointment">Appointment</button>
+        <button class="secondary" data-q="address">Address</button>
+      </div>
+      <form class="controls" id="chatForm"><input id="chatInput" placeholder="Type your message..." autocomplete="off"><button>Send</button></form>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">Appointment request</h2>
+      <p class="muted">Try the form with fictional details only.</p>
+      <form id="bookingForm">
+        <div class="field"><label for="demoName">Demo visitor name</label><input id="demoName" required placeholder="Example: Hana"></div>
+        <div class="field"><label for="demoDay">Preferred day</label><select id="demoDay" required><option value="">Choose a day</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+        <button type="submit">Prepare demo request</button>
+      </form>
+      <p id="bookingResult" class="notice" role="status">This form does not send or save an appointment. Clinic staff have not received anything.</p>
+    </section>
+  </div>
+  <section class="panel" id="about" style="margin-top:20px">
+    <h2 class="section-title">About AfriCare</h2>
+    <p class="muted">AfriCare is a fictional product concept exploring how digital tools can make clinic administration easier. This demo is not a real clinic and does not provide medical care.</p>
+    <p class="notice"><strong>Safety:</strong> Do not enter real patient information. This demo cannot diagnose, recommend treatment, or book a real appointment. For medical concerns, contact a qualified healthcare professional. For an emergency, seek urgent local medical help.</p>
+  </section>
+</main>
+<footer>AfriCare · Healthcare technology concept · Demonstration website</footer>
+<script>
+const messages=document.getElementById('messages'), input=document.getElementById('chatInput'), lang=document.getElementById('language');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function answer(q){
+ const s=q.toLowerCase(), am=lang.value==='am';
+ if(/appointment|book|ቀጠሮ/.test(s)) return am?'ቀጠሮ ለመጠየቅ ከላይ ያለውን የሙከራ ቅጽ ይጠቀሙ። ይህ ቅጽ ቀጠሮ አያስይዝም።':'You can prepare a demo appointment request using the form. It is not sent to a clinic.';
+ if(/hour|open|መቼ/.test(s)) return am?'የሙከራ ክሊኒኩ ከሰኞ እስከ ዓርብ ከጠዋቱ 8 እስከ 5 ይከፈታል።':'Sample opening hours: Monday–Friday, 8:00 AM–5:00 PM.';
+ if(/address|where|አድራሻ/.test(s)) return am?'አፍሪኬር የሙከራ ስም ነው፤ እውነተኛ አድራሻ የለውም።':'AfriCare is a fictional demo clinic and has no real address.';
+ if(/pain|sick|medicine|symptom|ህመም|መድኃኒት/.test(s)) return am?'ምልክቶችን መመርመር ወይም መድኃኒት መምከር አልችልም። እባክዎ ከጤና ባለሙያ ጋር ይነጋገሩ።':'I cannot assess symptoms or recommend medicine. Please speak with a qualified healthcare professional. If this may be an emergency, seek urgent local medical help.';
+ return am?'አፍሪኬርን ስለጎበኙ እናመሰግናለን። ስለ ክሊኒኩ መረጃ ወይም ቀጠሮ ጥያቄ ልረዳዎት እችላለሁ።':'Thanks for contacting AfriCare. I can help with clinic information and appointment requests.';
+}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q),'bot');input.value=''});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;add(b.textContent,'user');add(answer(q),'bot')}));
+lang.addEventListener('change',()=>{add(lang.value==='am'?'ቋንቋው ወደ አማርኛ ተቀይሯል።':'Language set to English.','bot')});
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('demoName').value.trim(),d=document.getElementById('demoDay').value;document.getElementById('bookingResult').textContent=`Demo request prepared for ${n}, preferred day: ${d}. It has not been sent or booked.`;e.target.reset()});
+</script>
+</body>
+</html>
